@@ -62,7 +62,7 @@ break;
 
         try {
             RestTemplate restTemplate = new RestTemplate();
-            String url = "https://api.openweathermap.org/data/2.5/weather?lat=" + lat + "&lon=" + lon + "&appid=adb89d51d2aa3399b08189c992ebce59";
+            String url = "https://api.openweathermap.org/data/2.5/weather?lat=" + lat + "&lon=" + lon + "&appid=";
             WeatherData weatherData = restTemplate.getForObject(url, WeatherData.class);
 
             System.out.println("Weather Data: " + weatherData.toString());
