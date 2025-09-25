@@ -1,11 +1,11 @@
 package com.example.WeatherDashboard;
 
-
-
+import io.github.cdimascio.dotenv.Dotenv;
+import com.example.WeatherDashboard.models.WeatherData;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.web.client.RestTemplate;
 
-import java.util.Arrays;
 import java.util.Scanner;
 
 @SpringBootApplication
@@ -59,10 +59,16 @@ break;
 
 	public static void getDataByCoord(double lat, double lon) {
 
+        Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
+        String apiKey = dotenv.get("API_KEY");
 
         try {
             RestTemplate restTemplate = new RestTemplate();
-            String url = "https://api.openweathermap.org/data/2.5/weather?lat=" + lat + "&lon=" + lon + "&appid=";
+
+
+
+            String BASE_URL = "https://api.openweathermap.org/data/2.5/weather?";
+            String url = BASE_URL + lat + "&lon=" + lon + "&appid=" + apiKey;
             WeatherData weatherData = restTemplate.getForObject(url, WeatherData.class);
 
             System.out.println("Weather Data: " + weatherData.toString());
